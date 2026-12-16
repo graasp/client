@@ -37,6 +37,7 @@ jobs:
         env:
           VITE_RECAPTCHA: 123456789
           VITE_GRAASP_REDIRECTION_HOST: http://go.mock.com
+          VITE_GRAASP_ASSETS_URL: assets.mock.com
 
       - name: Unit tests
         run: mise run test-unit

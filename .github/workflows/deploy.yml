@@ -55,6 +55,7 @@ jobs:
           VITE_UMAMI_HOST: ${{ vars.VITE_UMAMI_HOST }}
           VITE_RECAPTCHA: ${{ secrets.VITE_RECAPTCHA_SITE_KEY }}
           VITE_GRAASP_REDIRECTION_HOST: ${{ vars.VITE_GRAASP_REDIRECTION_HOST }}
+          VITE_GRAASP_ASSETS_URL: ${{ vars.VITE_GRAASP_ASSETS_URL }}
         run: mise run build
         shell: bash
 
