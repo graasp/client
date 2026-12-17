@@ -23,6 +23,9 @@ const config = ({ mode }: { mode: string }): UserConfig => {
   // ensure required variables are present
   if (mode === 'production') {
     requireEnvVariable('VITE_GRAASP_REDIRECTION_HOST');
+    // without it pdfs fall back to the browser's built-in viewer,
+    // which cannot unlock password protected pdfs on iOS Safari
+    requireEnvVariable('VITE_GRAASP_ASSETS_URL');
   }
 
   // compute the port to use

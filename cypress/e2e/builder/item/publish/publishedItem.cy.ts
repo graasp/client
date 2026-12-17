@@ -58,7 +58,7 @@ const getPublicationStatusComponent = (status: PublicationStatus) =>
 const confirmSetItemToPublic = () =>
   cy.get(buildDataCyWrapper(PUBLIC_VISIBILITY_MODAL_VALIDATE_BUTTON)).click();
 
-const waitOnRequest = (request: string, item: PackedItem) => {
+const waitOnRequest = (request: `@${string}`, item: PackedItem) => {
   cy.wait(request).then((data) => {
     const {
       request: { url },
