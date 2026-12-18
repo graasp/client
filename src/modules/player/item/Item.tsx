@@ -15,7 +15,7 @@ import {
 import {
   ActionTriggers,
   Context,
-  buildPdfViewerURL,
+  buildPdfViewerLink,
   isDescendantOf,
 } from '@graasp/sdk';
 
@@ -69,7 +69,7 @@ const paginationContentFilter = (items: PackedItem[]): PackedItem[] =>
 
 const itemRoute = getRouteApi('/player/$rootId/$itemId');
 const DEFAULT_RESIZABLE_SETTING = false;
-const PDF_VIEWER_LINK = buildPdfViewerURL(GRAASP_ASSETS_URL);
+const PDF_VIEWER_LINK = buildPdfViewerLink(GRAASP_ASSETS_URL);
 // define a max height depending on the screen height
 // use a bit less of the height because of the header and some margin
 const SCREEN_MAX_HEIGHT = window.innerHeight * 0.8;
@@ -151,7 +151,7 @@ const FileContent = ({ item }: FileContentProps) => {
         fileUrl={fileUrl}
         maxHeight={SCREEN_MAX_HEIGHT}
         showCollapse={item.settings?.isCollapsible}
-        pdfViewerLink={PDF_VIEWER_LINK?.toString()}
+        pdfViewerLink={PDF_VIEWER_LINK}
         onClick={onDownloadClick}
         onCollapse={onCollapse}
       />
