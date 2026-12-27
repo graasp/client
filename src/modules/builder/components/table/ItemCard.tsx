@@ -111,6 +111,7 @@ const ItemCard = ({
         name={item.name}
         alt={item.name}
         type={itemType}
+        mimetype={item.type === 'file' ? item.extra.file.mimetype : undefined}
         footer={footer}
         creator={item.creator?.name}
         content={content}

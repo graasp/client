@@ -13,6 +13,7 @@ export type CardThumbnailProps = {
   width?: number;
   minHeight: number;
   type?: ItemType | 'capsule';
+  mimetype?: string;
 };
 const CardThumbnail = ({
   thumbnail,
@@ -20,6 +21,7 @@ const CardThumbnail = ({
   width,
   minHeight,
   type = 'folder',
+  mimetype,
 }: CardThumbnailProps): JSX.Element => {
   const theme = useTheme();
 
@@ -41,7 +43,12 @@ const CardThumbnail = ({
       minHeight={minHeight}
       minWidth={0}
     >
-      <ItemIcon type={type} alt={alt} color={theme.palette.primary.main} />
+      <ItemIcon
+        type={type}
+        mimetype={mimetype}
+        alt={alt}
+        color={theme.palette.primary.main}
+      />
     </Box>
   );
 };

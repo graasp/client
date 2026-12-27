@@ -67,6 +67,7 @@ export type CardProps = {
   content?: string | JSX.Element | JSX.Element[];
 
   type?: CardThumbnailProps['type'];
+  mimetype?: string;
 
   CardLink?: ({ children }: { children: ReactNode }) => ReactNode;
 
@@ -89,6 +90,7 @@ export function Card({
   alt,
   CardLink = ({ children }) => <>{children}</>,
   type,
+  mimetype,
   isOver = false,
   isDragging = false,
   isSelected = false,
@@ -99,6 +101,17 @@ export function Card({
   if (!height) {
     height = dense ? 60 : DEFAULT_CARD_HEIGHT;
   }
+
+  const cardThumbnail = (
+    <CardThumbnail
+      width={height}
+      minHeight={height}
+      thumbnail={thumbnail}
+      alt={alt}
+      type={type}
+      mimetype={mimetype}
+    />
+  );
 
   if (dense) {
     return (
@@ -121,13 +134,7 @@ export function Card({
           mr={1}
         >
           <Box onClick={onThumbnailClick} height="100%">
-            <CardThumbnail
-              width={height}
-              minHeight={height}
-              thumbnail={thumbnail}
-              alt={alt}
-              type={type}
-            />
+            {cardThumbnail}
           </Box>
           <Grid
             container
@@ -205,12 +212,7 @@ export function Card({
       className={className}
     >
       <Stack sx={{ height, boxSizing: 'border-box' }} direction="row" gap={2}>
-        <CardThumbnail
-          width={height}
-          minHeight={height}
-          thumbnail={thumbnail}
-          alt={alt}
-        />
+        {cardThumbnail}
 
         <Stack
           direction="column"
